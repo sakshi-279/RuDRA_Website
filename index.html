@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>The Rural Data Research and Analysis (RuDRA) Lab | IIT Bombay</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <style>
+    /* ── HOME-SPECIFIC ── */
+    .slider { position: relative; width: 100%; height: 420px; overflow: hidden; background: #001a33; }
+    .slide  { position: absolute; width: 100%; height: 100%; opacity: 0; transition: opacity 0.9s; display: flex; align-items: flex-end; }
+    .slide.active { opacity: 1; }
+    .slide-bg { position: absolute; inset: 0; background-size: cover; background-position: center; filter: brightness(0.5); }
+    .slide-content { position: relative; z-index: 2; max-width: 1200px; margin: 0 auto; width: 100%; padding: 0 40px 44px; }
+    .slide-content h2 { font-family: 'Merriweather', serif; font-size: 1.65rem; color: #fff; max-width: 700px; text-shadow: 0 2px 8px rgba(0,0,0,0.6); line-height: 1.4; }
+    .slide-content p  { color: rgba(255,255,255,0.85); margin-top: 10px; font-size: 1rem; max-width: 580px; }
+    .slide-badge { display: inline-block; background: var(--accent); color: #fff; font-size: 0.75rem; font-weight: 700; padding: 3px 10px; border-radius: 2px; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 10px; }
+    .slider-controls { position: absolute; bottom: 16px; right: 40px; display: flex; gap: 8px; z-index: 10; }
+    .slider-controls button { width: 34px; height: 34px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.55); background: rgba(0,0,0,0.35); color: #fff; cursor: pointer; font-size: 0.85rem; transition: background 0.2s; }
+    .slider-controls button:hover { background: var(--accent); border-color: var(--accent); }
+    .slider-dots { position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; z-index: 10; }
+    .slider-dots span { width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,0.35); cursor: pointer; transition: background 0.2s; }
+    .slider-dots span.active { background: #fff; }
+
+    /* stats */
+    .stats-strip { background: var(--primary); padding: 22px 0; }
+    .stats-inner { max-width: 1200px; margin: 0 auto; padding: 0 20px; display: grid; grid-template-columns: repeat(4,1fr); text-align: center; }
+    .stat-item { border-right: 1px solid rgba(255,255,255,0.18); padding: 10px 16px; }
+    .stat-item:last-child { border-right: none; }
+    .stat-item .num   { font-size: 2rem; font-weight: 700; color: var(--gold); font-family: 'Merriweather', serif; }
+    .stat-item .label { font-size: 0.8rem; color: rgba(255,255,255,0.8); margin-top: 2px; }
+
+    /* about card */
+    .about-card { background: var(--light); border: 1px solid var(--border); border-radius: 6px; padding: 24px; margin-bottom: 28px; }
+    .about-card p { font-size: 0.95rem; line-height: 1.8; color: #333; }
+    .about-card p + p { margin-top: 12px; }
+
+    /* news */
+    .news-item { display: flex; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--border); text-decoration: none; color: var(--text); transition: all 0.15s; border-radius: 4px; }
+    .news-item:hover { background: var(--light); padding-left: 8px; }
+    .news-date { min-width: 54px; text-align: center; flex-shrink: 0; }
+    .news-date .day { display: block; font-size: 1.5rem; font-weight: 700; color: var(--accent); line-height: 1; }
+    .news-date .mon { display: block; font-size: 0.68rem; text-transform: uppercase; color: var(--muted); background: var(--light); padding: 2px 4px; border-radius: 2px; margin-top: 2px; }
+    .news-body h4   { font-size: 0.9rem; font-weight: 600; color: var(--primary); line-height: 1.4; }
+    .news-body p    { font-size: 0.8rem; color: var(--muted); margin-top: 4px; line-height: 1.5; }
+
+    /* themes */
+    .themes-strip { background: var(--light); border-top: 1px solid var(--border); padding: 44px 0; }
+    .themes-inner { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+    .themes-grid  { display: grid; grid-template-columns: repeat(4,1fr); gap: 18px; margin-top: 22px; }
+    .theme-card   { background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 22px 16px; text-align: center; transition: all 0.25s; text-decoration: none; color: var(--text); }
+    .theme-card:hover { border-color: var(--primary); box-shadow: 0 6px 20px rgba(0,51,102,0.1); transform: translateY(-4px); }
+    .theme-card .icon { font-size: 1.9rem; color: var(--primary); margin-bottom: 12px; }
+    .theme-card h4 { font-size: 0.88rem; font-weight: 700; color: var(--primary); }
+    .theme-card p  { font-size: 0.76rem; color: var(--muted); margin-top: 6px; line-height: 1.5; }
+
+    @media(max-width:700px) {
+      .slider { height: 260px; }
+      .slide-content h2 { font-size: 1.1rem; }
+      .stats-inner { grid-template-columns: 1fr 1fr; }
+      .themes-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body data-page="home">
+
+  <div id="site-header"></div>
+
+  <!-- SLIDER -->
+  <div class="slider" id="slider">
+    <div class="slide active">
+      <div class="slide-bg" style="background-image:url('https://www.rudra.iitb.ac.in/sites/www.rudra.iitb.ac.in/files/styles/home_slider/public/main-slider/2023-09/India.png?itok=h1uRHFfs')"></div>
+      <div class="slide-content">
+        <span class="slide-badge">Featured</span>
+        <h2>The Rural Data Research and Analysis (RuDRA) Lab, IIT Bombay</h2>
+        <p>India's first HPC-powered data center dedicated to Rural Development</p>
+      </div>
+    </div>
+    <div class="slide">
+      <div class="slide-bg" style="background-image:url('https://www.rudra.iitb.ac.in/sites/www.rudra.iitb.ac.in/files/styles/home_slider/public/main-slider/2023-05/IITB_MainBldg_grey_May14_2023.jpeg?itok=fYS6K0q7')"></div>
+      <div class="slide-content">
+        <h2>Welcome to the official website of The RuDRA Lab, IIT Bombay</h2>
+        <p>Connecting rural areas with data!</p>
+      </div>
+    </div>
+    <div class="slide">
+      <div class="slide-bg" style="background-image:url('https://www.rudra.iitb.ac.in/sites/www.rudra.iitb.ac.in/files/styles/home_slider/public/main-slider/2025-09/GISday25%202400x800.png?itok=udPFx445')"></div>
+      <div class="slide-content">
+        <span class="slide-badge">2025</span>
+        <h2>National Geospatial Awards 2025 &amp; Open Source GIS Day Celebration</h2>
+        <p>Celebrating geospatial excellence and open-source innovation at IIT Bombay</p>
+      </div>
+    </div>
+    <div class="slide">
+      <div class="slide-bg" style="background-image:url('https://www.rudra.iitb.ac.in/sites/www.rudra.iitb.ac.in/files/styles/home_slider/public/main-slider/2023-05/map-web-header.png?itok=cRLOpE63')"></div>
+      <div class="slide-content">
+        <span class="slide-badge">Mapathon 2025</span>
+        <h2>IIT Bombay FOSSEE Mapathon 2025</h2>
+        <p>The world's biggest geospatial mapping challenge — RuDRA is the dedicated technical partner!</p>
+      </div>
+    </div>
+    <div class="slider-dots" id="sliderDots">
+      <span class="active" onclick="goTo(0)"></span>
+      <span onclick="goTo(1)"></span>
+      <span onclick="goTo(2)"></span>
+      <span onclick="goTo(3)"></span>
+    </div>
+    <div class="slider-controls">
+      <button onclick="prevSlide()"><i class="fas fa-chevron-left"></i></button>
+      <button onclick="nextSlide()"><i class="fas fa-chevron-right"></i></button>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats-strip">
+    <div class="stats-inner">
+      <div class="stat-item"><div class="num">50+</div><div class="label">Research Projects</div></div>
+      <div class="stat-item"><div class="num">200+</div><div class="label">Publications</div></div>
+      <div class="stat-item"><div class="num">30+</div><div class="label">Industry Partners</div></div>
+      <div class="stat-item"><div class="num">1000+</div><div class="label">Mapathon Participants</div></div>
+    </div>
+  </div>
+
+  <!-- MAIN -->
+  <div class="main-layout">
+    <div>
+      <div class="about-card">
+        <h3 class="section-title">About RuDRA Lab</h3>
+        <p>The Rural Data Research and Analysis (RuDRA) Lab at IIT Bombay is India's leading research group focused on bridging the data divide between urban and rural India. We use cutting-edge geospatial technology, HPC computing, and interdisciplinary data science to address complex rural development challenges.</p>
+        <p>The lab is home to India's first HPC-powered rural data center — the <strong>Indian Rural Data Observatory (IRDO)</strong> — and hosts globally recognized initiatives like the FOSSEE Mapathon, GIS Summer School, and the Research Companion Programme. We work on the <strong>4Cs principle</strong>: Collect, Clean, Collaborate and Communicate Data for Rural Development.</p>
+        <p>Our research spans hydrology, agriculture, land use, rural infrastructure, and climate resilience with direct collaboration with government bodies, NGOs, industry partners, and international institutions including the World Bank and ADB.</p>
+        <a href="professor.html
+        " class="btn btn-primary" style="margin-top:16px;">Meet the Professor-In-charge →</a>
+      </div>
+
+      <h3 class="section-title">Recent News</h3>
+      <div>
+        <a class="news-item" href="#">
+          <div class="news-date"><span class="day">25</span><span class="mon">Jan 2026</span></div>
+          <div class="news-body">
+            <h4>Kerala Regional AI Impact Conference 2026</h4>
+            <p>Prof. Pennan Chinnasamy participated as a distinguished speaker at the Kerala Regional AI Impact Conference.</p>
+          </div>
+        </a>
+        <a class="news-item" href="#">
+          <div class="news-date"><span class="day">28</span><span class="mon">Oct 2025</span></div>
+          <div class="news-body">
+            <h4>Guest Lecture on 'Need of Multisource and Interdisciplinary Data for Developing Complex Real World Solutions'</h4>
+            <p>Prof. Pennan delivered a guest lecture organized by the Centre for Educational Technology, IIT Bombay.</p>
+          </div>
+        </a>
+        <a class="news-item" href="#">
+          <div class="news-date"><span class="day">24</span><span class="mon">Oct 2025</span></div>
+          <div class="news-body">
+            <h4>Advisory Council Member at DHAN Foundation</h4>
+            <p>Prof. Pennan serves as Advisory Council Member at the DHAN Foundation, one of India's leading development NGOs.</p>
+          </div>
+        </a>
+        <a class="news-item" href="#">
+          <div class="news-date"><span class="day">13</span><span class="mon">Oct 2025</span></div>
+          <div class="news-body">
+            <h4>Bharat Ratna Dr. APJ Abdul Kalam Excellence Award</h4>
+            <p>Award given to HH Nawab Mir Najaf Ali Khan at the RuDRA Lab event.</p>
+          </div>
+        </a>
+        <a class="news-item" href="#">
+          <div class="news-date"><span class="day">06</span><span class="mon">Oct 2025</span></div>
+          <div class="news-body">
+            <h4>"World's largest Mapathon with RuDRA" — Tamilnadu Land Use Conference 2025</h4>
+            <p>Prof. Pennan delivered an invited talk on the World's Largest Mapathon at the Tamilnadu Land Use Conference.</p>
+          </div>
+        </a>
+      </div>
+      <a href="media.html" class="btn btn-primary" style="margin-top:18px;">View All News →</a>
+    </div>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-widget">
+        <div class="widget-title"><i class="far fa-calendar-alt"></i> Upcoming Events</div>
+        <div class="widget-body">
+          <p style="font-size:0.85rem; color:var(--muted); font-style:italic;">No upcoming events currently planned.</p>
+          <a href="#" style="display:block; margin-top:10px; color:var(--accent); font-size:0.83rem; text-decoration:none;">» View past events</a>
+        </div>
+      </div>
+      <div class="sidebar-widget">
+        <div class="widget-title"><i class="fas fa-link"></i> Quick Links</div>
+        <div class="widget-body">
+          <ul class="quick-links">
+            <li><a href="observatory.html">Indian Rural Observatory</a></li>
+            <li><a href="professor.html">Professor Profile</a></li>
+            <li><a href="publication.html">Publications</a></li>
+            <li><a href="media.html">Media Coverage</a></li>
+            <li><a href="#">FOSSEE-GIS</a></li>
+            <li><a href="#">Mapathon</a></li>
+            <li><a href="#">Job Opportunities</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="sidebar-widget">
+        <div class="widget-title"><i class="fas fa-map-marker-alt"></i> Contact</div>
+        <div class="widget-body">
+          <p style="font-size:0.85rem; line-height:1.75; color:#444;">
+            <strong style="color:var(--primary);">The RuDRA Lab</strong><br>
+            Indian Institute of Technology Bombay<br>
+            Powai (P.O.), Mumbai – 400076<br><br>
+            <i class="fas fa-envelope" style="color:var(--accent);"></i>
+            rudralab [AT] iitb [DOT] ac [DOT] in
+          </p>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- THEMES -->
+  <div class="themes-strip">
+    <div class="themes-inner">
+      <h3 class="section-title">Research Themes</h3>
+      <div class="themes-grid">
+        <a class="theme-card" href="publication.html">
+          <div class="icon"><i class="fas fa-water"></i></div>
+          <h4>Hydrology &amp; Water Resources</h4>
+          <p>Water resource mapping, groundwater analysis, and watershed management across India</p>
+        </a>
+        <a class="theme-card" href="publication.html">
+          <div class="icon"><i class="fas fa-seedling"></i></div>
+          <h4>Agriculture &amp; Food Security</h4>
+          <p>Crop monitoring, soil analysis, child malnutrition and agri-data platforms</p>
+        </a>
+        <a class="theme-card" href="publication.html">
+          <div class="icon"><i class="fas fa-map-marked-alt"></i></div>
+          <h4>Geospatial &amp; GIS</h4>
+          <p>Open-source GIS tools, satellite data, and spatial analysis for rural regions</p>
+        </a>
+        <a class="theme-card" href="publication.html">
+          <div class="icon"><i class="fas fa-leaf"></i></div>
+          <h4>Climate &amp; Environment</h4>
+          <p>Climate vulnerability, soil erosion (Western Ghats) and environmental monitoring</p>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div id="site-footer"></div>
+
+  <script src="shared.js"></script>
+  <script>
+    let cur = 0;
+    const slides = document.querySelectorAll('.slide');
+    const dots   = document.querySelectorAll('#sliderDots span');
+    function goTo(n) {
+      slides[cur].classList.remove('active'); dots[cur].classList.remove('active');
+      cur = (n + slides.length) % slides.length;
+      slides[cur].classList.add('active'); dots[cur].classList.add('active');
+    }
+    function nextSlide() { goTo(cur + 1); }
+    function prevSlide() { goTo(cur - 1); }
+    setInterval(nextSlide, 5000);
+  </script>
+</body>
+</html>

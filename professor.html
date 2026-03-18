@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Prof. Pennan Chinnasamy | RuDRA Lab – IIT Bombay</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <style>
+    .prof-card {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 32px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      margin-bottom: 32px;
+    }
+    .prof-photo-panel {
+      background: var(--primary);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 32px 20px;
+    }
+    .prof-photo {
+      width: 160px; height: 160px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid rgba(255,255,255,0.3);
+    }
+    .prof-photo-panel h2 {
+      color: #fff;
+      font-family: 'Merriweather', serif;
+      font-size: 1.1rem;
+      text-align: center;
+      margin-top: 16px;
+      line-height: 1.4;
+    }
+    .prof-photo-panel .role {
+      color: var(--gold);
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-top: 6px;
+      text-align: center;
+    }
+    .prof-photo-panel .dept {
+      color: rgba(255,255,255,0.7);
+      font-size: 0.75rem;
+      text-align: center;
+      margin-top: 4px;
+      line-height: 1.5;
+    }
+    .prof-contact-list {
+      list-style: none;
+      margin-top: 20px;
+      width: 100%;
+    }
+    .prof-contact-list li {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.75);
+      padding: 6px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .prof-contact-list li:last-child { border-bottom: none; }
+    .prof-contact-list i { color: var(--gold); width: 14px; }
+    .prof-links { display: flex; flex-direction: column; gap: 8px; margin-top: 18px; width: 100%; }
+    .prof-links a {
+      display: flex; align-items: center; gap: 8px;
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      padding: 7px 12px;
+      border-radius: 4px;
+      text-decoration: none;
+      font-size: 0.78rem;
+      transition: background 0.2s;
+    }
+    .prof-links a:hover { background: var(--accent); }
+
+    .prof-details { padding: 28px 28px 28px 0; }
+
+    .tab-nav {
+      display: flex;
+      gap: 0;
+      border-bottom: 2px solid var(--border);
+      margin-bottom: 24px;
+    }
+    .tab-btn {
+      padding: 10px 22px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: var(--muted);
+      border-bottom: 3px solid transparent;
+      margin-bottom: -2px;
+      transition: all 0.2s;
+    }
+    .tab-btn.active { color: var(--primary); border-bottom-color: var(--accent); }
+    .tab-btn:hover  { color: var(--accent); }
+
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+
+    .bio-text { font-size: 0.93rem; line-height: 1.8; color: #333; }
+    .bio-text p + p { margin-top: 14px; }
+    .bio-text strong { color: var(--primary); }
+
+    .appointments-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .appointment-item {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      padding: 14px;
+      background: var(--light);
+      border-radius: 6px;
+      border-left: 3px solid var(--primary);
+    }
+    .appointment-item .year {
+      min-width: 100px;
+      font-size: 0.78rem;
+      color: var(--accent);
+      font-weight: 700;
+      padding-top: 2px;
+    }
+    .appointment-item .desc { font-size: 0.88rem; color: #333; line-height: 1.5; }
+
+    .courses-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .course-badge {
+      background: var(--light);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 10px 14px;
+      font-size: 0.83rem;
+      color: var(--primary);
+    }
+    .course-badge strong { display: block; font-size: 0.72rem; color: var(--accent); margin-bottom: 2px; }
+
+    @media(max-width:750px) {
+      .prof-card { grid-template-columns: 1fr; }
+      .prof-details { padding: 20px; }
+      .courses-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body data-page="people">
+  <div id="site-header"></div>
+
+  <div class="page-hero">
+    <div class="container">
+      <h1>Professor-In-Charge</h1>
+      <div class="breadcrumb">
+        <a href="index.html">Home</a> › People › Professor-In-Charge
+      </div>
+    </div>
+  </div>
+
+  <div class="main-layout">
+    <div>
+      <!-- PROFESSOR CARD -->
+      <div class="prof-card">
+        <div class="prof-photo-panel">
+          <img class="prof-photo"
+            src="https://www.rudra.iitb.ac.in/sites/www.rudra.iitb.ac.in/files/styles/acad_fac_max_325x325/public/fac_images/rudra-pi.jpg?itok=FJD7TdV5"
+            alt="Prof. Pennan Chinnasamy"
+            onerror="this.src='https://via.placeholder.com/160x160/003366/ffffff?text=PC'"/>
+          <h2>Prof. Pennan Chinnasamy</h2>
+          <div class="role">Professor-In-Charge / Director</div>
+          <div class="dept">Associate Professor<br>CTARA, IIT Bombay</div>
+          <ul class="prof-contact-list">
+            <li><i class="fas fa-map-marker-alt"></i> 16, Old CSE Building, IIT Bombay</li>
+            <li><i class="fas fa-phone"></i> +91 (022) 2576 7297</li>
+            <li><i class="fas fa-envelope"></i> p.chinnasamy@iitb.ac.in</li>
+          </ul>
+          <div class="prof-links">
+            <a href="https://scholar.google.com.sg/citations?user=S9-XQZsAAAAJ" target="_blank">
+              <i class="fas fa-graduation-cap"></i> Google Scholar
+            </a>
+            <a href="https://www.scopus.com/authid/detail.uri?authorId=57155075600" target="_blank">
+              <i class="fas fa-book"></i> Scopus Profile
+            </a>
+            <a href="https://orcid.org/0000-0002-3184-2134" target="_blank">
+              <i class="fab fa-orcid"></i> ORCID
+            </a>
+            <a href="https://www.linkedin.com/in/pennan-chinnasamy/" target="_blank">
+              <i class="fab fa-linkedin-in"></i> LinkedIn
+            </a>
+          </div>
+        </div>
+
+        <div class="prof-details">
+          <div class="tab-nav">
+            <button class="tab-btn active" onclick="switchTab('bio', this)">Background</button>
+            <button class="tab-btn" onclick="switchTab('appointments', this)">Appointments</button>
+            <button class="tab-btn" onclick="switchTab('teaching', this)">Teaching</button>
+          </div>
+
+          <!-- BIO TAB -->
+          <div class="tab-content active" id="tab-bio">
+            <div class="bio-text">
+              <p>
+                <strong>Prof. Pennan Chinnasamy</strong> is an Associate Professor at the <strong>Centre for Technology Alternatives for Rural Areas (CTARA)</strong> at IIT Bombay, and serves as the Professor-In-Charge and Director of the RuDRA Lab. He is also associated with the Center for Policy Studies (CPS), the Interdisciplinary Programme in Climate Studies, and the Centre for Machine Intelligence and Data Science (C-MInDS) at IIT Bombay.
+              </p>
+              <p>
+                He has extensive teaching experience from Wesleyan University (CT, USA) and the University of Missouri (MO, USA), where he handled field, lab, and theoretical courses. His students consistently ranked him highly in annual teaching evaluations across all institutions.
+              </p>
+              <p>
+                After gaining research and teaching experience in the USA, he moved to Asia to contribute to large-scale research projects funded by the <strong>World Bank, ADB, and ACIAR</strong> in India, Sri Lanka, and Nepal. He has over <strong>8 years of field experience</strong> in hydrology and hydrological modeling.
+              </p>
+              <p>
+                He specializes in <strong>groundwater issues in India</strong>, where groundwater extraction is the highest in the world. His research focuses on enhancing sustainability in water, energy, and food for rural regions — directly impacting the bottom 80% of the population.
+              </p>
+              <p>
+                He is a <strong>Visiting Professor at the University of Nebraska</strong> (2023–present) and at the <strong>University of Oulu, Finland</strong> (2019–present), and serves as an Advisor to the Government of Tamil Nadu for the Tamil Nadu Skill Development Corporation.
+              </p>
+            </div>
+          </div>
+
+          <!-- APPOINTMENTS TAB -->
+          <div class="tab-content" id="tab-appointments">
+            <ul class="appointments-list">
+              <li class="appointment-item">
+                <span class="year">2023 – Present</span>
+                <span class="desc">Visiting Professor, <strong>University of Nebraska</strong>, USA</span>
+              </li>
+              <li class="appointment-item">
+                <span class="year">2023 – Present</span>
+                <span class="desc">Advisor to the <strong>Government of Tamil Nadu</strong> for the Tamil Nadu Skill Development Corporation</span>
+              </li>
+              <li class="appointment-item">
+                <span class="year">2023 – 2026</span>
+                <span class="desc">Editorial Board Member, <strong>Hydrology Research</strong>, IWA (International Water Association)</span>
+              </li>
+              <li class="appointment-item">
+                <span class="year">2021 – 2024</span>
+                <span class="desc">Adjunct Faculty, <strong>Thiagarajar College of Engineering</strong> (Autonomous), Madurai</span>
+              </li>
+              <li class="appointment-item">
+                <span class="year">2021 – 2024</span>
+                <span class="desc">Member of Academic Council, <strong>Thassim Beevi Abdul Kader College for Women</strong></span>
+              </li>
+              <li class="appointment-item">
+                <span class="year">2019 – Present</span>
+                <span class="desc">Visiting Professor, <strong>University of Oulu</strong>, Finland</span>
+              </li>
+              <li class="appointment-item">
+                <span class="year">Current</span>
+                <span class="desc">Editorial Board Member, <strong>Scientific Reports Journal</strong> (Nature Publishing Group)</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- TEACHING TAB -->
+          <div class="tab-content" id="tab-teaching">
+            <div class="courses-grid">
+              <div class="course-badge"><strong>TD 602</strong> Soil, Land Use, GIS and Agriculture</div>
+              <div class="course-badge"><strong>TD 603</strong> Watershed Resources Management</div>
+              <div class="course-badge"><strong>TD 610</strong> Quantitative and Qualitative Research Methods</div>
+              <div class="course-badge"><strong>TD 634</strong> Advanced Remote Sensing and GIS for Development Research</div>
+              <div class="course-badge"><strong>TD 635</strong> Data Science Applications for Rural Development</div>
+              <div class="course-badge"><strong>TD 642</strong> Data for Development</div>
+              <div class="course-badge"><strong>TD 695</strong> Masters Thesis 1</div>
+              <div class="course-badge"><strong>TD 696</strong> Masters Thesis 2</div>
+              <div class="course-badge"><strong>PS 613</strong> Water Policy 1 – Introduction to Water Science and Policy</div>
+              <div class="course-badge"><strong>TD 792</strong> Communication Skills II</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- AWARDS -->
+      <h3 class="section-title">Awards &amp; Recognition</h3>
+      <div style="display:flex; flex-direction:column; gap:12px; margin-bottom:32px;">
+        <div style="display:flex; gap:14px; align-items:center; background:var(--light); padding:14px 18px; border-radius:6px; border-left:3px solid var(--gold);">
+          <i class="fas fa-trophy" style="color:var(--gold); font-size:1.3rem; flex-shrink:0;"></i>
+          <div>
+            <div style="font-weight:700; color:var(--primary); font-size:0.9rem;">Editorial Board – Scientific Reports (Nature Publishing Group)</div>
+            <div style="font-size:0.8rem; color:var(--muted); margin-top:2px;">Invited to join the editorial board — a prestigious recognition of research excellence</div>
+          </div>
+        </div>
+        <div style="display:flex; gap:14px; align-items:center; background:var(--light); padding:14px 18px; border-radius:6px; border-left:3px solid var(--gold);">
+          <i class="fas fa-trophy" style="color:var(--gold); font-size:1.3rem; flex-shrink:0;"></i>
+          <div>
+            <div style="font-weight:700; color:var(--primary); font-size:0.9rem;">Editorial Board – Hydrology Research, IWA</div>
+            <div style="font-size:0.8rem; color:var(--muted); margin-top:2px;">Serving on editorial board of IWA's flagship journal (2023–2026)</div>
+          </div>
+        </div>
+        <div style="display:flex; gap:14px; align-items:center; background:var(--light); padding:14px 18px; border-radius:6px; border-left:3px solid var(--gold);">
+          <i class="fas fa-trophy" style="color:var(--gold); font-size:1.3rem; flex-shrink:0;"></i>
+          <div>
+            <div style="font-weight:700; color:var(--primary); font-size:0.9rem;">Advisory Council Member, DHAN Foundation</div>
+            <div style="font-size:0.8rem; color:var(--muted); margin-top:2px;">Contributing expertise in geospatial technologies and sustainable resource management</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-widget">
+        <div class="widget-title"><i class="fas fa-users"></i> People</div>
+        <div class="widget-body">
+          <ul class="quick-links">
+            <li><a href="professor.html">Professor-In-Charge</a></li>
+            <li><a href="#">PhD Scholars</a></li>
+            <li><a href="#">M.Tech Students</a></li>
+            <li><a href="#">Alumni</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="sidebar-widget">
+        <div class="widget-title"><i class="fas fa-link"></i> Quick Links</div>
+        <div class="widget-body">
+          <ul class="quick-links">
+            <li><a href="publication.html">Publications</a></li>
+            <li><a href="observatory.html">Indian Rural Observatory</a></li>
+            <li><a href="media.html">Media Coverage</a></li>
+            <li><a href="#">CTARA, IIT Bombay</a></li>
+            <li><a href="#">Climate Studies, IIT Bombay</a></li>
+            <li><a href="#">C-MInDS, IIT Bombay</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="sidebar-widget">
+        <div class="widget-title"><i class="fas fa-map-marker-alt"></i> Contact</div>
+        <div class="widget-body">
+          <p style="font-size:0.85rem; line-height:1.75; color:#444;">
+            <strong style="color:var(--primary);">Office:</strong><br>
+            16, Old CSE Building<br>
+            IIT Bombay, Powai<br>
+            Mumbai – 400076<br><br>
+            <i class="fas fa-phone" style="color:var(--accent);"></i> +91 (022) 2576 7297<br>
+            <i class="fas fa-envelope" style="color:var(--accent);"></i> p.chinnasamy@iitb.ac.in
+          </p>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <div id="site-footer"></div>
+  <script src="shared.js"></script>
+  <script>
+    function switchTab(id, btn) {
+      document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + id).classList.add('active');
+      btn.classList.add('active');
+    }
+  </script>
+</body>
+</html>

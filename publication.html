@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Publications | RuDRA Lab – IIT Bombay</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <style>
+    .filter-bar {
+      display: flex; gap: 10px; flex-wrap: wrap;
+      margin-bottom: 24px; align-items: center;
+    }
+    .filter-btn {
+      padding: 7px 18px; border-radius: 20px;
+      border: 2px solid var(--border);
+      background: var(--white); color: var(--muted);
+      cursor: pointer; font-size: 0.83rem; font-weight: 600;
+      transition: all 0.2s;
+    }
+    .filter-btn:hover, .filter-btn.active {
+      border-color: var(--primary); background: var(--primary); color: #fff;
+    }
+    .search-box {
+      margin-left: auto;
+      display: flex; align-items: center; gap: 8px;
+      border: 1px solid var(--border); border-radius: 20px;
+      padding: 6px 14px; background: var(--white);
+    }
+    .search-box input {
+      border: none; outline: none; font-size: 0.85rem;
+      width: 200px; font-family: inherit; color: var(--text);
+    }
+    .search-box i { color: var(--muted); font-size: 0.85rem; }
+
+    .pub-section { margin-bottom: 36px; }
+    .pub-section-title {
+      background: var(--primary); color: #fff;
+      padding: 11px 18px; border-radius: 5px 5px 0 0;
+      font-size: 0.92rem; font-weight: 700;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .pub-section-title .count {
+      background: var(--accent); color: #fff;
+      padding: 2px 10px; border-radius: 12px;
+      font-size: 0.78rem;
+    }
+    .pub-list {
+      border: 1px solid var(--border);
+      border-top: none;
+      border-radius: 0 0 5px 5px;
+    }
+    .pub-item {
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex; gap: 16px;
+    }
+    .pub-item:last-child { border-bottom: none; }
+    .pub-num {
+      min-width: 30px; height: 30px;
+      background: var(--light); border: 1px solid var(--border);
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      font-size: 0.75rem; font-weight: 700; color: var(--primary);
+      flex-shrink: 0; margin-top: 2px;
+    }
+    .pub-body { flex: 1; }
+    .pub-body .title {
+      font-size: 0.92rem; font-weight: 700;
+      color: var(--primary); line-height: 1.45;
+      margin-bottom: 5px;
+    }
+    .pub-body .authors { font-size: 0.82rem; color: #555; margin-bottom: 5px; line-height: 1.4; }
+    .pub-body .journal { font-size: 0.82rem; color: var(--accent); font-style: italic; margin-bottom: 6px; }
+    .pub-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+    .pub-tag {
+      background: var(--light); border: 1px solid var(--border);
+      color: var(--muted); font-size: 0.7rem; padding: 2px 8px; border-radius: 10px;
+    }
+    .pub-tag.year { background: #e8f0fe; color: #1a56db; border-color: #c3d4fb; }
+    .pub-tag.if    { background: #fef9e8; color: #b45309; border-color: #fcd34d; }
+    .pub-hidden { display: none; }
+  </style>
+</head>
+<body data-page="research">
+  <div id="site-header"></div>
+
+  <div class="page-hero">
+    <div class="container">
+      <h1><i class="fas fa-book-open"></i> Publications</h1>
+      <div class="breadcrumb">
+        <a href="index.html">Home</a> › Research › Publications
+      </div>
+    </div>
+  </div>
+
+  <div class="main-layout">
+    <div>
+      <!-- FILTER BAR -->
+      <div class="filter-bar">
+        <button class="filter-btn active" onclick="filterPubs('all', this)">All</button>
+        <button class="filter-btn" onclick="filterPubs('journal', this)">Journal Papers</button>
+        <button class="filter-btn" onclick="filterPubs('book', this)">Book Chapters</button>
+        <button class="filter-btn" onclick="filterPubs('conference', this)">Conference</button>
+        <div class="search-box">
+          <i class="fas fa-search"></i>
+          <input type="text" id="pubSearch" placeholder="Search publications..." oninput="searchPubs(this.value)"/>
+        </div>
+      </div>
+
+      <!-- JOURNAL PAPERS -->
+      <div class="pub-section" data-type="journal">
+        <div class="pub-section-title">
+          <span><i class="fas fa-file-alt"></i> Internationally Peer-Reviewed Journal Publications</span>
+          <span class="count">12+</span>
+        </div>
+        <div class="pub-list" id="journal-list">
+          <div class="pub-item">
+            <div class="pub-num">1</div>
+            <div class="pub-body">
+              <div class="title">Assessing the impact of precipitation on hardrock aquifer system using standard precipitation index and groundwater resilience index: a case study of Purulia, West Bengal, India</div>
+              <div class="authors">Chinnasamy, P. et al.</div>
+              <div class="journal">Environmental Science and Pollution Research, 30(52), pp.112548–112563</div>
+              <div class="pub-tags">
+                <span class="pub-tag year">2023</span>
+                <span class="pub-tag if">IF: 5.19</span>
+                <span class="pub-tag">Groundwater</span>
+                <span class="pub-tag">Hydrology</span>
+              </div>
+            </div>
+          </div>
+          <div class="pub-item">
+            <div class="pub-num">2</div>
+            <div class="pub-body">
+              <div class="title">Assessment of Recycled Treated Wastewater for Sustainable Tomato Crop Production: A Comprehensive Review</div>
+              <div class="authors">Kolekar, S., Sankapal, P., Khare, K. and Chinnasamy, P.</div>
+              <div class="journal">Environmental Challenges, p.100791</div>
+              <div class="pub-tags">
+                <span class="pub-tag year">2023</span>
+                <span class="pub-tag">Agriculture</span>
+                <span class="pub-tag">Water Management</span>
+              </div>
+            </div>
+          </div>
+          <div class="pub-item">
+            <div class="pub-num">3</div>
+            <div class="pub-body">
+              <div class="title">Spatial dependency in child malnutrition across 640 districts in India: need for context-specific planning and interventions</div>
+              <div class="authors">Vennam, T.R., Agnihotri, S.B. and Chinnasamy, P.</div>
+              <div class="journal">Journal of Public Health</div>
+              <div class="pub-tags">
+                <span class="pub-tag year">2023</span>
+                <span class="pub-tag if">IF: 5.058</span>
+                <span class="pub-tag">Rural Health</span>
+                <span class="pub-tag">GIS</span>
+              </div>
+            </div>
+          </div>
+          <div class="pub-item">
+            <div class="pub-num">4</div>
+            <div class="pub-body">
+              <div class="title">Index based impact monitoring of water infrastructures in climate change mitigation projects: Case study of MGNREGA-IWMP projects in Maharashtra</div>
+              <div class="authors">Nalgire, S. and Chinnasamy, P.</div>
+              <div class="journal">Water Resources Management</div>
+              <div class="pub-tags">
+                <span class="pub-tag year">2022</span>
+                <span class="pub-tag">Water Infrastructure</span>
+                <span class="pub-tag">Climate Change</span>
+              </div>
+            </div>
+          </div>
+          <div class="pub-item">
+            <div class="pub-num">5</div>
+            <div class="pub-body">
+              <div class="title">Examining Spatial Dependency in Child Malnutrition Across 640 Districts in India for Context Specific Planning and Intervention</div>
+              <div class="authors">Vennam, T., Agnihotri, S., Chinnasamy, P.</div>
+              <div class="journal">Current Developments in Nutrition, Volume 4, Issue Supplement_2</div>
+              <div class="pub-tags">
+                <span class="pub-tag year">2022</span>
+                <span class="pub-tag">Rural Health</span>
+              </div>
+            </div>
+          </div>
+          <div class="pub-item">
+            <div class="pub-num">6</div>
+            <div class="pub-body">
+              <div class="title">Estimation of air surface temperature using MODIS land surface temperature over data-scarce Banas River basin, Western India</div>
+              <div class="authors">Singh, N., Cartwright, I. and Chinnasamy, P.</div>
+              <div class="journal">Copernicus Meetings (EGU22-6881)</div>
+              <div class="pub-tags">
+                <span class="pub-tag year">2022</span>
+                <span class="pub-tag">Remote Sensing</span>
+                <span class="pub-tag">Climate</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BOOK CHAPTERS -->
+      <div class="pub-section" data-type="book">
+        <div class="pub-section-title">
+          <span><i class="fas fa-book"></i> Book Chapters Published</span>
+          <span class="count">5+</span>
+        </div>
+        <div class="pub-list" id="book-list">
+          <div class="pub-item">
+            <div class="pub-num">1</div>
+            <div class="pub-body">
+              <div class="title">Developing a web application-based water budget calculator: attaining water security in Rural-Nashik, India</div>
+              <div class="authors">Srivastava, A., Khadke, L. and Chinnasamy, P.</div>
+              <div class="journal">In Climate Change and Water Security (pp. 473–492). Springer, Singapore</div>
+              <div class="pub-tags">
+                <span class="pub-tag year">2022</span>
+                <span class="pub-tag">Water Security</span>
+                <span class="pub-tag">Springer</span>
+              </div>
+            </div>
+          </div>
+          <div class="pub-item">
+            <div class="pub-num">2</div>
+            <div class="pub-body">
+              <div class="title">Assessing groundwater depletion in Southern India as a function of urbanization and change in hydrology: a threat to tank irrigation in Madurai city</div>
+              <div class="authors">Srivastava, A. and Chinnasamy, P.</div>
+              <div class="journal">In Climate Change and Water Security (pp. 293–308). Springer, Singapore</div>
+              <div class="pub-tags">
+                <span class="pub-tag year">2022</span>
+                <span class="pub-tag">Groundwater</span>
+                <span class="pub-tag">Urbanization</span>
+              </div>
+            </div>
+          </div>
+          <div class="pub-item">
+            <div class="pub-num">3</div>
+            <div class="pub-body">
+              <div class="title">Tank cascade system in southern India as a traditional surface water infrastructure: a review</div>
+              <div class="authors">Srivastava, A. and Chinnasamy, P.</div>
+              <div class="journal">Rural Technology Development and Delivery, pp.179–199</div>
+              <div class="pub-tags">
+                <span class="pub-tag year">2022</span>
+                <span class="pub-tag">Water Infrastructure</span>
+                <span class="pub-tag">Rural</span>
+              </div>
+            </div>
+          </div>
+          <div class="pub-item">
+            <div class="pub-num">4</div>
+            <div class="pub-body">
+              <div class="title">Developing Village-Level Water Management Plans Against Extreme Climatic Events in Maharashtra (India) — A Case Study Approach</div>
+              <div class="authors">Srivastava, A. and Chinnasamy, P.</div>
+              <div class="journal">Springer Book Series on Climate and Development</div>
+              <div class="pub-tags">
+                <span class="pub-tag year">2021</span>
+                <span class="pub-tag">Village Level</span>
+                <span class="pub-tag">Maharashtra</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONFERENCE PAPERS -->
+      <div class="pub-section" data-type="conference">
+        <div class="pub-section-title">
+          <span><i class="fas fa-microphone"></i> Conference &amp; Workshop Publications</span>
+          <span class="count">8+</span>
+        </div>
+        <div class="pub-list" id="conference-list">
+          <div class="pub-item">
+            <div class="pub-num">1</div>
+            <div class="pub-body">
+              <div class="title">Influence of Invasive Alien Species — Prosopis juliflora on Groundwater level over the Arid and Semi-Arid Regions of Gujarat, India</div>
+              <div class="authors">Tundia, K.R., Chinnasamy, P. and Ghosh, S.</div>
+              <div class="journal">103rd AMS Annual Meeting, American Meteorological Society</div>
+              <div class="pub-tags">
+                <span class="pub-tag year">2023</span>
+                <span class="pub-tag">AMS</span>
+                <span class="pub-tag">Groundwater</span>
+              </div>
+            </div>
+          </div>
+          <div class="pub-item">
+            <div class="pub-num">2</div>
+            <div class="pub-body">
+              <div class="title">Study of LULC Change in the Academic Campus by Analysing Rainfall-Runoff Process for Sustainable Design: A Case of IIT Bombay, India</div>
+              <div class="authors">Srivastava, A., Chinnasamy, P.</div>
+              <div class="journal">2nd International Conference on Sustainable Water Management, Ministry of Jal Shakti, Government of India</div>
+              <div class="pub-tags">
+                <span class="pub-tag year">2019</span>
+                <span class="pub-tag">IIT Bombay</span>
+                <span class="pub-tag">Land Use</span>
+              </div>
+            </div>
+          </div>
+          <div class="pub-item">
+            <div class="pub-num">3</div>
+            <div class="pub-body">
+              <div class="title">Holistic Assessment of Abstractions from Precipitation using Programming Language</div>
+              <div class="authors">Srivastava, A., Chinnasamy, P., Khadke, L.</div>
+              <div class="journal">ITCDS-2019, National Institute of Technology Warangal</div>
+              <div class="pub-tags">
+                <span class="pub-tag year">2019</span>
+                <span class="pub-tag">Hydrology</span>
+                <span class="pub-tag">NIT Warangal</span>
+              </div>
+            </div>
+          </div>
+          <div class="pub-item">
+            <div class="pub-num">4</div>
+            <div class="pub-body">
+              <div class="title">Asian Water Development Outlook 2020: Advancing Water Security across Asia and the Pacific</div>
+              <div class="authors">Panella, T., Fernandez Illescas, C., Chinnasamy, P. et al.</div>
+              <div class="journal">Asian Development Bank, Philippines</div>
+              <div class="pub-tags">
+                <span class="pub-tag year">2022</span>
+                <span class="pub-tag">ADB</span>
+                <span class="pub-tag">Water Security</span>
+                <span class="pub-tag">Asia Pacific</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-widget">
+        <div class="widget-title"><i class="fas fa-chart-bar"></i> Publication Stats</div>
+        <div class="widget-body">
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <div style="text-align:center; background:var(--light); padding:14px; border-radius:6px;">
+              <div style="font-size:1.7rem; font-weight:700; color:var(--primary); font-family:'Merriweather',serif;">50+</div>
+              <div style="font-size:0.75rem; color:var(--muted); margin-top:2px;">Journal Papers</div>
+            </div>
+            <div style="text-align:center; background:var(--light); padding:14px; border-radius:6px;">
+              <div style="font-size:1.7rem; font-weight:700; color:var(--accent); font-family:'Merriweather',serif;">20+</div>
+              <div style="font-size:0.75rem; color:var(--muted); margin-top:2px;">Book Chapters</div>
+            </div>
+            <div style="text-align:center; background:var(--light); padding:14px; border-radius:6px;">
+              <div style="font-size:1.7rem; font-weight:700; color:var(--primary); font-family:'Merriweather',serif;">30+</div>
+              <div style="font-size:0.75rem; color:var(--muted); margin-top:2px;">Conferences</div>
+            </div>
+            <div style="text-align:center; background:var(--light); padding:14px; border-radius:6px;">
+              <div style="font-size:1.7rem; font-weight:700; color:var(--gold); font-family:'Merriweather',serif;">500+</div>
+              <div style="font-size:0.75rem; color:var(--muted); margin-top:2px;">Citations</div>
+            </div>
+          </div>
+          <div style="margin-top:14px;">
+            <a href="https://scholar.google.com.sg/citations?user=S9-XQZsAAAAJ" target="_blank" class="btn btn-primary" style="width:100%; text-align:center; display:block;">
+              <i class="fas fa-graduation-cap"></i> Google Scholar Profile
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="sidebar-widget">
+        <div class="widget-title"><i class="fas fa-tag"></i> Research Topics</div>
+        <div class="widget-body">
+          <div style="display:flex; flex-wrap:wrap; gap:6px;">
+            <span style="background:var(--light); border:1px solid var(--border); padding:4px 10px; border-radius:12px; font-size:0.78rem; color:var(--primary);">Groundwater</span>
+            <span style="background:var(--light); border:1px solid var(--border); padding:4px 10px; border-radius:12px; font-size:0.78rem; color:var(--primary);">Hydrology</span>
+            <span style="background:var(--light); border:1px solid var(--border); padding:4px 10px; border-radius:12px; font-size:0.78rem; color:var(--primary);">GIS</span>
+            <span style="background:var(--light); border:1px solid var(--border); padding:4px 10px; border-radius:12px; font-size:0.78rem; color:var(--primary);">Remote Sensing</span>
+            <span style="background:var(--light); border:1px solid var(--border); padding:4px 10px; border-radius:12px; font-size:0.78rem; color:var(--primary);">Rural Development</span>
+            <span style="background:var(--light); border:1px solid var(--border); padding:4px 10px; border-radius:12px; font-size:0.78rem; color:var(--primary);">Water Security</span>
+            <span style="background:var(--light); border:1px solid var(--border); padding:4px 10px; border-radius:12px; font-size:0.78rem; color:var(--primary);">Climate Change</span>
+            <span style="background:var(--light); border:1px solid var(--border); padding:4px 10px; border-radius:12px; font-size:0.78rem; color:var(--primary);">Agriculture</span>
+          </div>
+        </div>
+      </div>
+      <div class="sidebar-widget">
+        <div class="widget-title"><i class="fas fa-link"></i> Related Pages</div>
+        <div class="widget-body">
+          <ul class="quick-links">
+            <li><a href="professor.html">Professor Profile</a></li>
+            <li><a href="observatory.html">Indian Rural Observatory</a></li>
+            <li><a href="media.html">Media Coverage</a></li>
+            <li><a href="#">Research Projects</a></li>
+          </ul>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <div id="site-footer"></div>
+  <script src="shared.js"></script>
+  <script>
+    function filterPubs(type, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.pub-section').forEach(s => {
+        if (type === 'all' || s.dataset.type === type) s.style.display = 'block';
+        else s.style.display = 'none';
+      });
+    }
+    function searchPubs(query) {
+      const q = query.toLowerCase();
+      document.querySelectorAll('.pub-item').forEach(item => {
+        item.style.display = item.textContent.toLowerCase().includes(q) ? 'flex' : 'none';
+      });
+    }
+  </script>
+</body>
+</html>

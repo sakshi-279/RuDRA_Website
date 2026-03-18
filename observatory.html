@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Indian Rural Observatory | RuDRA Lab – IIT Bombay</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <style>
+    .irdo-hero-card {
+      background: linear-gradient(135deg, var(--primary) 0%, #005a99 100%);
+      border-radius: 10px;
+      padding: 36px 36px 36px 36px;
+      color: #fff;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 24px;
+      align-items: center;
+      margin-bottom: 32px;
+    }
+    .irdo-hero-card h2 {
+      font-family: 'Merriweather', serif;
+      font-size: 1.6rem;
+      line-height: 1.4;
+      margin-bottom: 12px;
+    }
+    .irdo-hero-card p { color: rgba(255,255,255,0.85); font-size: 0.95rem; line-height: 1.75; }
+    .irdo-badge {
+      background: rgba(255,255,255,0.15);
+      border: 2px solid rgba(255,255,255,0.3);
+      border-radius: 10px;
+      padding: 20px 24px;
+      text-align: center;
+      min-width: 140px;
+    }
+    .irdo-badge .icon { font-size: 2.5rem; margin-bottom: 8px; }
+    .irdo-badge span  { display: block; font-size: 0.78rem; color: rgba(255,255,255,0.8); }
+
+    .progress-banner {
+      background: #fff8e1;
+      border: 1px solid #ffe082;
+      border-left: 4px solid var(--gold);
+      border-radius: 5px;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 28px;
+      font-size: 0.88rem;
+      color: #795548;
+    }
+    .progress-banner i { color: var(--gold); font-size: 1.2rem; flex-shrink: 0; }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      margin-bottom: 32px;
+    }
+    .pillar-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 22px;
+      transition: all 0.2s;
+    }
+    .pillar-card:hover { border-color: var(--primary); box-shadow: 0 4px 16px rgba(0,51,102,0.1); }
+    .pillar-card .icon {
+      width: 48px; height: 48px;
+      background: var(--primary); color: #fff;
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem; margin-bottom: 14px;
+    }
+    .pillar-card h4 { font-size: 1rem; font-weight: 700; color: var(--primary); margin-bottom: 8px; }
+    .pillar-card p  { font-size: 0.85rem; color: #555; line-height: 1.65; }
+
+    .fours-c {
+      background: var(--primary);
+      border-radius: 8px;
+      padding: 28px;
+      margin-bottom: 32px;
+      color: #fff;
+    }
+    .fours-c h3 { font-family: 'Merriweather', serif; font-size: 1.15rem; margin-bottom: 20px; }
+    .fours-c-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 14px; }
+    .c-item { text-align: center; }
+    .c-item .c-letter {
+      width: 60px; height: 60px; border-radius: 50%;
+      background: rgba(255,255,255,0.15);
+      border: 2px solid var(--gold);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem; font-weight: 900;
+      color: var(--gold); margin: 0 auto 8px;
+      font-family: 'Merriweather', serif;
+    }
+    .c-item .c-word  { font-weight: 700; font-size: 0.9rem; }
+    .c-item .c-desc  { font-size: 0.75rem; color: rgba(255,255,255,0.7); margin-top: 4px; line-height: 1.4; }
+
+    .visit-card {
+      background: var(--light);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 24px;
+      text-align: center;
+    }
+    .visit-card h4 { font-size: 1.1rem; color: var(--primary); margin-bottom: 10px; }
+    .visit-card p  { font-size: 0.88rem; color: #555; margin-bottom: 16px; line-height: 1.7; }
+
+    @media(max-width:700px) {
+      .pillars-grid   { grid-template-columns: 1fr; }
+      .fours-c-grid   { grid-template-columns: 1fr 1fr; }
+      .irdo-hero-card { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body data-page="about">
+  <div id="site-header"></div>
+
+  <div class="page-hero">
+    <div class="container">
+      <h1><i class="fas fa-satellite-dish"></i> Indian Rural Observatory</h1>
+      <div class="breadcrumb">
+        <a href="index.html">Home</a> › About Us › Indian Rural Observatory
+      </div>
+    </div>
+  </div>
+
+  <div class="main-layout">
+    <div>
+
+      <!-- HERO CARD -->
+      <div class="irdo-hero-card">
+        <div>
+          <h2>Indian Rural Data Observatory (IRDO)</h2>
+          <p>The Indian Rural Data Observatory is an ambitious research-based initiative of the Rural Data Research and Analysis Lab, IIT Bombay — designed to cater to the needs of researchers, consultants, government agencies, and policy makers across India.</p>
+          <div style="margin-top:18px;">
+            <a href="https://www.indianruralobservatory.org" target="_blank" class="btn btn-accent">
+              <i class="fas fa-external-link-alt"></i> Visit Official IRDO Website
+            </a>
+          </div>
+        </div>
+        <div class="irdo-badge">
+          <div class="icon">🛰️</div>
+          <span>India's First</span>
+          <span style="font-weight:700; font-size:0.85rem; color:#fff; margin-top:4px; display:block;">HPC Rural</span>
+          <span style="font-weight:700; font-size:0.85rem; color:#fff; display:block;">Data Center</span>
+        </div>
+      </div>
+
+      <!-- IN PROGRESS BANNER -->
+      <div class="progress-banner">
+        <i class="fas fa-tools"></i>
+        <span><strong>Activity in Progress:</strong> The Indian Rural Data Observatory is being actively developed and expanded. More features, datasets, and tools will be available soon.</span>
+      </div>
+
+      <!-- 4Cs PRINCIPLE -->
+      <div class="fours-c">
+        <h3><i class="fas fa-circle-nodes"></i> The 4Cs Principle — How RuDRA Works</h3>
+        <div class="fours-c-grid">
+          <div class="c-item">
+            <div class="c-letter">C</div>
+            <div class="c-word">Collect</div>
+            <div class="c-desc">Gather multidisciplinary rural data from multiple sources</div>
+          </div>
+          <div class="c-item">
+            <div class="c-letter">C</div>
+            <div class="c-word">Clean</div>
+            <div class="c-desc">Process and validate raw data into reliable datasets</div>
+          </div>
+          <div class="c-item">
+            <div class="c-letter">C</div>
+            <div class="c-word">Collaborate</div>
+            <div class="c-desc">Work with partners, government, and academia</div>
+          </div>
+          <div class="c-item">
+            <div class="c-letter">C</div>
+            <div class="c-word">Communicate</div>
+            <div class="c-desc">Deliver actionable insights and data products</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PILLARS -->
+      <h3 class="section-title">Core Focus Areas of IRDO</h3>
+      <div class="pillars-grid">
+        <div class="pillar-card">
+          <div class="icon"><i class="fas fa-water"></i></div>
+          <h4>Water Resource Data</h4>
+          <p>Groundwater levels, rainfall mapping, watershed data, tank cascade systems, and drought indices across rural India — especially focusing on data-scarce regions.</p>
+        </div>
+        <div class="pillar-card">
+          <div class="icon"><i class="fas fa-map"></i></div>
+          <h4>Geospatial Datasets</h4>
+          <p>Open-source land use, land cover, and satellite-derived spatial data for all districts in India. Maps of rural infrastructure, roads, water bodies, and more.</p>
+        </div>
+        <div class="pillar-card">
+          <div class="icon"><i class="fas fa-seedling"></i></div>
+          <h4>Agriculture &amp; Food</h4>
+          <p>District-level crop data, soil health metrics, malnutrition indicators, and food security indices designed to help policy-makers take data-driven decisions.</p>
+        </div>
+        <div class="pillar-card">
+          <div class="icon"><i class="fas fa-cloud-sun-rain"></i></div>
+          <h4>Climate &amp; Environment</h4>
+          <p>Climate vulnerability indices, soil erosion maps (Western Ghats study), and environmental monitoring data for rural communities most at risk.</p>
+        </div>
+        <div class="pillar-card">
+          <div class="icon"><i class="fas fa-server"></i></div>
+          <h4>HPC Computing</h4>
+          <p>India's first HPC-powered rural data center, enabling large-scale processing of satellite imagery, hydrological models, and machine learning on rural datasets.</p>
+        </div>
+        <div class="pillar-card">
+          <div class="icon"><i class="fas fa-users"></i></div>
+          <h4>Capacity Building</h4>
+          <p>GIS Summer School, Internship programs, and the Research Companion Programme — training the next generation of rural data scientists and GIS practitioners.</p>
+        </div>
+      </div>
+
+      <!-- VISIT CARD -->
+      <div class="visit-card">
+        <h4><i class="fas fa-globe" style="color:var(--accent);"></i> Dedicated IRDO Website</h4>
+        <p>
+          The Indian Rural Data Observatory has its own dedicated website where researchers, government bodies, and NGOs can access rural datasets, tools, and reports.
+        </p>
+        <a href="https://www.indianruralobservatory.org" target="_blank" class="btn btn-primary">
+          Visit indianruralobservatory.org <i class="fas fa-arrow-right"></i>
+        </a>
+      </div>
+    </div>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-widget">
+        <div class="widget-title"><i class="fas fa-info-circle"></i> About Us</div>
+        <div class="widget-body">
+          <ul class="quick-links">
+            <li><a href="#">The RuDRA Lab</a></li>
+            <li><a href="#">Vision &amp; Mission</a></li>
+            <li><a href="observatory.html">Indian Rural Observatory</a></li>
+            <li><a href="#">Initiatives</a></li>
+            <li><a href="#">IUMAP</a></li>
+            <li><a href="#">Contact Us</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="sidebar-widget">
+        <div class="widget-title"><i class="fas fa-external-link-alt"></i> Key Resources</div>
+        <div class="widget-body">
+          <ul class="quick-links">
+            <li><a href="https://www.indianruralobservatory.org" target="_blank">IRDO Website</a></li>
+            <li><a href="publication.html">Publications</a></li>
+            <li><a href="#">Open Source Data</a></li>
+            <li><a href="#">Open Source Maps</a></li>
+            <li><a href="#">FOSSEE-GIS</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="sidebar-widget">
+        <div class="widget-title"><i class="fas fa-map-marker-alt"></i> Contact</div>
+        <div class="widget-body">
+          <p style="font-size:0.85rem; line-height:1.75; color:#444;">
+            <strong style="color:var(--primary);">The RuDRA Lab</strong><br>
+            Indian Institute of Technology Bombay<br>
+            Powai (P.O.), Mumbai – 400076<br><br>
+            <i class="fas fa-envelope" style="color:var(--accent);"></i>
+            rudralab [AT] iitb [DOT] ac [DOT] in
+          </p>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <div id="site-footer"></div>
+  <script src="shared.js"></script>
+</body>
+</html>
